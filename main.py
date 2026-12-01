@@ -11,9 +11,8 @@ class BinaryTree:
 
 
     def __init__(self):
-        self.root = None  # Корінь дерева
+        self.root = None  
 
-    # 1. Додати елемент
     def add(self, value):
         if self.root is None:
             self.root = Node(value)
@@ -46,7 +45,7 @@ class BinaryTree:
         else:
             return self._contains_recursive(current_node.right, value)
 
-    # 3. Видалити елемент
+
     def delete(self, value):
         self.root = self._delete_recursive(self.root, value)
 
