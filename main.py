@@ -32,7 +32,7 @@ class BinaryTree:
             else:
                 self._add_recursive(current_node.right, value)
 
-    # 2. Перевірити наявність елемента (знайти)
+
     def contains(self, value):
         return self._contains_recursive(self.root, value)
 
