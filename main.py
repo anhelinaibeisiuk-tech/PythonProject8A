@@ -1,5 +1,5 @@
 class Node:
-    """Клас для представлення окремого вузла дерева."""
+
 
     def __init__(self, value):
         self.value = value
@@ -8,7 +8,7 @@ class Node:
 
 
 class BinaryTree:
-    """Клас для управління бінарним деревом."""
+
 
     def __init__(self):
         self.root = None  # Корінь дерева
@@ -54,27 +54,24 @@ class BinaryTree:
         if current_node is None:
             return None
 
-        # Пошук вузла для видалення
+      
         if value < current_node.value:
             current_node.left = self._delete_recursive(current_node.left, value)
         elif value > current_node.value:
             current_node.right = self._delete_recursive(current_node.right, value)
         else:
-            # Ситуація 1: вузол не має нащадків (листок)
+            
             if current_node.left is None and current_node.right is None:
                 return None
 
-            # Ситуація 2: вузол має лише одного нащадка
             if current_node.left is None:
                 return current_node.right
             if current_node.right is None:
                 return current_node.left
 
-            # Ситуація 3: вузол має двох нащадків
-            # Знаходимо найменший (найбільш лівий) вузол у правій частині
             min_larger_node = self._find_min_node(current_node.right)
             current_node.value = min_larger_node.value
-            # Видаляємо знайдений дублікат із правого піддерева
+          
             current_node.right = self._delete_recursive(current_node.right, min_larger_node.value)
 
         return current_node
@@ -85,7 +82,7 @@ class BinaryTree:
             current = current.left
         return current
 
-    # 4. Вивести всі елементи (симетричний обхід / in-order — виводить за зростанням)
+
     def print_all(self):
         elements = []
         self._inorder_traversal(self.root, elements)
@@ -97,7 +94,6 @@ class BinaryTree:
             elements.append(current_node.value)
             self._inorder_traversal(current_node.right, elements)
 
-    # 5. Вивести найбільший елемент
     def print_max(self):
         if self.root is None:
             print("Дерево порожнє.")
@@ -108,7 +104,6 @@ class BinaryTree:
         print(f"Найбільший елемент: {current.value}")
         return current.value
 
-    # 6. Вивести найменший елемент
     def print_min(self):
         if self.root is None:
             print("Дерево порожнє.")
@@ -117,7 +112,7 @@ class BinaryTree:
         print(f"Найменший елемент: {min_node.value}")
         return min_node.value
 
-    # 7. Вивести кількість елементів
+
     def print_count(self):
         count = self._count_recursive(self.root)
         print(f"Кількість елементів у дереві: {count}")
@@ -129,11 +124,9 @@ class BinaryTree:
         return 1 + self._count_recursive(current_node.left) + self._count_recursive(current_node.right)
 
 
-# --- Приклад використання ---
 if __name__ == "__main__":
     tree = BinaryTree()
 
-    # Додаємо елементи (як на схемі в методичці)
     for num in [8, 3, 10, 1, 6, 14, 4, 7, 13]:
         tree.add(num)
 
@@ -145,7 +138,7 @@ if __name__ == "__main__":
     print("Чи є число 6 у дереві?", tree.contains(6))  # True
     print("Чи є число 99 у дереві?", tree.contains(99))  # False
 
-    # Видаляємо елемент 3 (має двох нащадків: 1 та 6)
+
     tree.delete(3)
     print("\nПісля видалення 3:")
     tree.print_all()  # [1, 4, 6, 7, 8, 10, 13, 14]
